@@ -38,7 +38,7 @@ def get_arts(query: str) -> list[str]:
     response = request(url)
     soup = BeautifulSoup(response.text, 'html.parser')
     divs = soup.find_all(class_='emojis')
-    return list(t for d in divs if is_picture(t := d.contents[0].text))
+    return list(t for d in divs if is_picture(t := d.text))
 
 class DotartPlugin(BasePlugin):
     def on_plugin_load(self):
